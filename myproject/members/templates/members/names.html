@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Names of People</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background-color:#f4f4f4;
+        }
+
+        .header{
+            background-color:blue;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        .container{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            margin-top:50px;
+        }
+
+        table{
+            border-collapse:collapse;
+            width:50%;
+            background:white;
+        }
+
+        th{
+            background-color:blue;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+        }
+
+        table, th, td{
+            border:1px solid black;
+        }
+
+        button{
+            padding:10px 20px;
+            background-color:blue;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="header">
+        Name Management System
+    </div>
+
+    <div class="container">
+
+        <h1>Names of People</h1>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+
+            {% for person in people %}
+            <tr>
+                <td>{{ person.id }}</td>
+                <td>{{ person.name }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <a href="/">
+            <button>Back</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
